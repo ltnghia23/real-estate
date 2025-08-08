@@ -1,6 +1,8 @@
 package com.javaweb.service;
 
 import com.javaweb.dto.common.ApiResponse;
+import com.javaweb.dto.user.RegistrationRequest;
+import com.javaweb.dto.user.UserResponse;
 import com.javaweb.model.dto.AssignmentBuildingDTO;
 import com.javaweb.model.dto.PasswordDTO;
 import com.javaweb.model.dto.UserDTO;
@@ -27,4 +29,6 @@ public interface IUserService {
     List<UserDTO> getAllUsers(Pageable pageable);
     int countTotalItems();
     ApiResponse<?> getAllStaffs();
+
+    ApiResponse<UserResponse> registerAccount(RegistrationRequest request);
 }

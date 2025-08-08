@@ -7,11 +7,12 @@ import com.javaweb.dto.building.UpdateBuildingRequest;
 import com.javaweb.dto.common.ApiResponse;
 import com.javaweb.dto.response.UserResponseDTO;
 import com.javaweb.entity.BuildingEntity;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
 public interface BuildingService {
-    ApiResponse<?> findBuildings(GetBuildingRequest request) throws IllegalAccessException;
+    ApiResponse<?> findBuildings(GetBuildingRequest request, Pageable pageable) throws IllegalAccessException;
 
     ApiResponse<BuildingResponse> createBuilding(UpdateBuildingRequest request);
 

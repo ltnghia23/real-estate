@@ -1,5 +1,6 @@
 package com.javaweb.dto.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -7,6 +8,7 @@ import lombok.Setter;
 @Setter
 public class UserResponse extends BaseDto {
     private String username;
+    @JsonIgnore
     private String password;
     private String phone;
     private String email;

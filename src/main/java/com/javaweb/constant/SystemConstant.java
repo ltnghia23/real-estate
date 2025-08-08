@@ -19,4 +19,8 @@ public class SystemConstant {
     public static final String PASSWORD_DEFAULT = "123456";
     public static final String CHANGE_PASSWORD_FAIL = "change_password_fail";
     public static final String BUILDING_NOT_FOUND = "BUILDING_NOT_FOUND";
+    public static final int DEFAULT_PAGE = 0;
+    public static final int DEFAULT_SIZE = 5;
+    public static final String DEFAULT_SORT_DIR = "asc";
+    public static final String DEFAULT_SORT_BY = "createdDate";
 }

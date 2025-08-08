@@ -275,70 +275,111 @@
         <!-- This is Table -->
         <div class="row">
             <div class="col-xs-12">
-                <table id="buildingList" class="table table-striped table-bordered table-hover">
-                    <thead>
-                    <tr>
-                        <th class="center">
-                            <label class="pos-rel">
-                                <input type="checkbox" class="ace">
-                                <span class="lbl"></span>
-                            </label>
-                        </th>
-                        <th>Building</th>
-                        <th>Address</th>
-                        <th>Number of basement</th>
-                        <th>Manager name</th>
-                        <th>Manager phone</th>
-                        <th>Floor area</th>
-                        <th>Rent area</th>
-                        <th>Empty area</th>
-                        <th>Rent price</th>
-                        <th>Service fee</th>
-                        <th>Brokerage fee</th>
-                        <th>Operation</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <c:forEach var="building" items="${buildings}">
-                        <tr>
-                            <td class="center">
-                                <label class="pos-rel">
-                                    <input type="checkbox" class="ace" id="ida" value="${building.id}">
-                                    <span class="lbl"></span>
-                                </label>
-                            </td>
+                <%--                <table id="buildingList" class="table table-striped table-bordered table-hover">--%>
+                <%--                    <thead>--%>
+                <%--                    <tr>--%>
+                <%--                        <th class="center">--%>
+                <%--                            <label class="pos-rel">--%>
+                <%--                                <input type="checkbox" class="ace">--%>
+                <%--                                <span class="lbl"></span>--%>
+                <%--                            </label>--%>
+                <%--                        </th>--%>
+                <%--                        <th>Building</th>--%>
+                <%--                        <th>Address</th>--%>
+                <%--                        <th>Number of basement</th>--%>
+                <%--                        <th>Manager name</th>--%>
+                <%--                        <th>Manager phone</th>--%>
+                <%--                        <th>Floor area</th>--%>
+                <%--                        <th>Rent area</th>--%>
+                <%--                        <th>Empty area</th>--%>
+                <%--                        <th>Rent price</th>--%>
+                <%--                        <th>Service fee</th>--%>
+                <%--                        <th>Brokerage fee</th>--%>
+                <%--                        <th>Operation</th>--%>
+                <%--                    </tr>--%>
+                <%--                    </thead>--%>
+                <%--                    <tbody>--%>
+                <%--&lt;%&ndash;                    <c:forEach var="building" items="${buildings}">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                        <tr>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td class="center">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                <label class="pos-rel">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                    <input type="checkbox" class="ace" id="ida" value="${building.id}">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                    <span class="lbl"></span>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                </label>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            </td>&ndash;%&gt;--%>
 
-                            <td>${building.name}</td>
-                            <td>${building.address}</td>
-                            <td>${building.numberOfBasement}</td>
-                            <td>${building.managerName}</td>
-                            <td>${building.managerPhoneNumber}</td>
-                            <td>${building.floorArea}</td>
-                            <td>${building.rentArea}</td>
-                            <td>${building.vacantArea}</td>
-                            <td>${building.rentPrice}</td>
-                            <td>${building.serviceFee}</td>
-                            <td>${building.brokerageFee}</td>
-                            <td>
-                                <div class="hidden-sm hidden-xs btn-group">
-                                    <button class="btn btn-xs btn-success" onclick="assignBuilding(${building.id})">
-                                        <i class="ace-icon fa fa-users"></i>
-                                    </button>
+                <%--&lt;%&ndash;                            <td>${building.name}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.address}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.numberOfBasement}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.managerName}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.managerPhoneNumber}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.floorArea}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.rentArea}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.vacantArea}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.rentPrice}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.serviceFee}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>${building.brokerageFee}</td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            <td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                <div class="hidden-sm hidden-xs btn-group">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                    <button class="btn btn-xs btn-success" onclick="assignBuilding(${building.id})">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                        <i class="ace-icon fa fa-users"></i>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                    </button>&ndash;%&gt;--%>
 
-                                    <button class="btn btn-xs btn-info btn-edit-building" data-id="${building.id}">
-                                        <i class="ace-icon fa fa-pencil bigger-120"></i>
-                                    </button>
+                <%--&lt;%&ndash;                                    <button class="btn btn-xs btn-info btn-edit-building" data-id="${building.id}">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                        <i class="ace-icon fa fa-pencil bigger-120"></i>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                    </button>&ndash;%&gt;--%>
 
-                                    <button class="btn btn-xs btn-danger" onclick="deleteBuilding(${building.id})">
-                                        <i class="ace-icon fa fa-trash-o bigger-120"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    </c:forEach>
+                <%--&lt;%&ndash;                                    <button class="btn btn-xs btn-danger" onclick="deleteBuilding(${building.id})">&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                        <i class="ace-icon fa fa-trash-o bigger-120"></i>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                    </button>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                                </div>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                            </td>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                        </tr>&ndash;%&gt;--%>
+                <%--&lt;%&ndash;                    </c:forEach>&ndash;%&gt;--%>
 
-                    </tbody>
-                </table>
+                <%--                    </tbody>--%>
+                <%--                </table>--%>
+
+                <display:table
+                        name="${pageData.content}"
+                        requestURI="/admin/building-list"
+                        pagesize="${pageData.pageSize}"
+                        partialList="true"
+                        size="${pageData.totalElements}"
+                        id="tableList"
+                        sort="list"
+                        defaultsort="1"
+                        defaultorder="ascending"
+                        class="table table-striped table-bordered table-hover">
+
+                    <display:column title="<input type='checkbox' class='ace' onclick='toggleAll(this)'>" media="html">
+                        <input type="checkbox" class="ace" value="${building.id}">
+                    </display:column>
+                    <display:column property="name" title="Building" sortable="true"/>
+                    <display:column property="address" title="Address" sortable="true"/>
+                    <display:column property="numberOfBasement" title="Basement" sortable="true"/>
+                    <display:column property="managerName" title="Manager" sortable="true"/>
+                    <display:column property="managerPhoneNumber" title="Manager phone" sortable="true"/>
+                    <display:column property="floorArea" title="Floor area" sortable="true"/>
+                    <display:column property="rentArea" title="Rent area"/>
+                    <display:column property="vacantArea" title="Empty area"/>
+                    <display:column property="rentPrice" title="Rent price"/>
+                    <display:column property="serviceFee" title="Service fee"/>
+                    <display:column property="brokerageFee" title="Brokerage fee"/>
+                    <display:column title="Operation">
+                        <div class="btn-group">
+                            <button class="btn btn-xs btn-success" onclick="assignBuilding(${building.id})">
+                                <i class="fa fa-users"></i>
+                            </button>
+                            <button class="btn btn-xs btn-info btn-edit-building" data-id="${building.id}">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="btn btn-xs btn-danger" onclick="deleteBuilding(${building.id})">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </display:column>
+                </display:table>
             </div><!-- /.span -->
         </div>
 

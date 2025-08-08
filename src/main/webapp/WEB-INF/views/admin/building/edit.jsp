@@ -386,6 +386,8 @@
             contentType: "application/json", // Gửi dữ liệu dạng JSON
             success: function (response) {
                 alert(response.message);
+                window.location.href="/admin/building-list";
+
             },
             error: function (response) {
                 // alert(response.responseJSON.data.join('\n')); // Hiển thị lỗi nhiều dòng

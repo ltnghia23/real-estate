@@ -152,7 +152,7 @@
                                                 </a>
                                             </c:if>
                                             <c:if test="${tableList.roleCode == 'MANAGER'}">
-                                                <p>Không đươc thao tác</p>
+                                                <p>Cannot operate</p>
                                             </c:if>
                                         </display:column>
                                     </display:table>

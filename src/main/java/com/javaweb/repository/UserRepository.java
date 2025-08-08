@@ -21,4 +21,6 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> , UserRe
     List<UserEntity> findByIdIn(List<Long> id);
 
     List<UserEntity> findAllByRoles_CodeAndStatus(String staff, Integer status);
+
+    boolean existsByUserName(String trim);
 }

@@ -4,12 +4,16 @@ import com.javaweb.dto.building.GetBuildingRequest;
 import com.javaweb.entity.BuildingEntity;
 import com.javaweb.repository.custom.BuildingRepositoryCustom;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import javax.persistence.EntityManager;
 import javax.persistence.Query;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Repository
 public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
@@ -23,25 +27,57 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<BuildingEntity> findBuilding(GetBuildingRequest request) {
-        StringBuilder query = new StringBuilder("SELECT DISTINCT b.* FROM building b ");
-        List<Object> queryParams = new ArrayList<>();
+    public Page<BuildingEntity> findBuilding(GetBuildingRequest request, Pageable pageable) {
+        StringBuilder selectQuery = new StringBuilder("SELECT DISTINCT b.* FROM building b ");
+        StringBuilder countQuery = new StringBuilder("SELECT COUNT(DISTINCT b.id) FROM building b ");
+        List<Object> params = new ArrayList<>();
 
-        createJoinQuery(query, request);
-        query.append(" WHERE 1=1 ");
-        createWhereQuery(query, request, queryParams);
-        String myRequest = query.toString();
-        System.out.println(myRequest);
-        System.out.println("Hello");
+        // JOIN
+        createJoinQuery(selectQuery, request);
+        createJoinQuery(countQuery, request);
 
-        Query nativeQuery = entityManager.createNativeQuery(query.toString(), BuildingEntity.class);
+        // WHERE
+        selectQuery.append(" WHERE 1=1 ");
+        countQuery.append(" WHERE 1=1 ");
+        createWhereQuery(selectQuery, request, params);
+        createWhereQuery(countQuery, request, new ArrayList<>(params)); // copy params
 
-        for (int i = 0; i < queryParams.size(); i++) {
-            nativeQuery.setParameter(i + 1, queryParams.get(i));
+        // ORDER BY từ pageable
+        if (pageable.getSort().isSorted()) {
+            String sortClause = pageable.getSort().stream()
+                    .map(order -> {
+                        if ("createdDate".equalsIgnoreCase(order.getProperty())) {
+                            // createdDate DESC, rồi modifiedDate DESC
+                            return "b.createddate DESC, b.modifieddate DESC";
+                        } else {
+                            return "b." + order.getProperty() + " " + order.getDirection();
+                        }
+                    })
+                    .collect(Collectors.joining(", "));
+            selectQuery.append(" ORDER BY ").append(sortClause);
+        } else {
+            // Không truyền sort => mặc định ngày mới nhất lên đầu
+            selectQuery.append(" ORDER BY b.createddate DESC, b.modifieddate DESC");
         }
 
-        return nativeQuery.getResultList();
+        // Query lấy dữ liệu
+        Query nativeQuery = entityManager.createNativeQuery(selectQuery.toString(), BuildingEntity.class);
+        for (int i = 0; i < params.size(); i++) {
+            nativeQuery.setParameter(i + 1, params.get(i));
+        }
+        nativeQuery.setFirstResult((int) pageable.getOffset());
+        nativeQuery.setMaxResults(pageable.getPageSize());
+
+        // Query đếm
+        Query countNativeQuery = entityManager.createNativeQuery(countQuery.toString());
+        for (int i = 0; i < params.size(); i++) {
+            countNativeQuery.setParameter(i + 1, params.get(i));
+        }
+        long total = ((Number) countNativeQuery.getSingleResult()).longValue();
+
+        return new PageImpl<>(nativeQuery.getResultList(), pageable, total);
     }
+
 
     private void createJoinQuery(StringBuilder query, GetBuildingRequest request) {
         if (request.getAreaFrom() != null || request.getAreaTo() != null) {

@@ -3,6 +3,8 @@ package com.javaweb.service.impl;
 import com.javaweb.constant.SystemConstant;
 import com.javaweb.converter.UserConverter;
 import com.javaweb.dto.common.ApiResponse;
+import com.javaweb.dto.user.RegistrationRequest;
+import com.javaweb.dto.user.UserResponse;
 import com.javaweb.model.dto.PasswordDTO;
 import com.javaweb.model.dto.UserDTO;
 import com.javaweb.entity.RoleEntity;
@@ -62,7 +64,12 @@ public class UserService implements IUserService {
         List<UserDTO> result = new ArrayList<>();
         for (UserEntity userEntity : newsEntities) {
             UserDTO userDTO = userConverter.convertToDto(userEntity);
-            userDTO.setRoleCode(userEntity.getRoles().get(0).getCode());
+            List<RoleEntity> roles = userEntity.getRoles();
+            if (roles != null && !roles.isEmpty()) {
+                userDTO.setRoleCode(roles.get(0).getCode());
+            } else {
+                userDTO.setRoleCode("USER");
+            }
             result.add(userDTO);
         }
         return result;
@@ -93,6 +100,22 @@ public class UserService implements IUserService {
         Map<Long, String> response = new HashMap<>();
         users.forEach(user -> response.put(user.getId(), user.getUserName()));
         return new ApiResponse<>(response, "Fetched all staffs successfully", LocalDateTime.now());
+    }
+
+    @Override
+    public ApiResponse<UserResponse> registerAccount(RegistrationRequest request) {
+        if(userRepository.existsByUserName(request.getUsername().trim())){
+            throw new IllegalArgumentException("Username already existed");
+        }
+        UserEntity user = new UserEntity();
+        user.setUserName(request.getUsername());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setFullName(request.getFirstName().trim() + " " + request.getLastName().trim());
+        user.setStatus(1);
+        UserEntity savedUser = userRepository.save(user);
+        UserResponse userResponse = new UserResponse();
+        userResponse.setUsername(savedUser.getUserName());
+        return new ApiResponse<>(userResponse, "Create user " + userResponse.getUsername() + " successfully", LocalDateTime.now());
     }
 
 

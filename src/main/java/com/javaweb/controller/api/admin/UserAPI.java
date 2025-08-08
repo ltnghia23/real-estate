@@ -1,13 +1,19 @@
 package com.javaweb.controller.api.admin;
 
 import com.javaweb.constant.SystemConstant;
+import com.javaweb.dto.common.ApiResponse;
+import com.javaweb.dto.user.RegistrationRequest;
+import com.javaweb.dto.user.UserResponse;
 import com.javaweb.exception.MyException;
 import com.javaweb.model.dto.PasswordDTO;
 import com.javaweb.model.dto.UserDTO;
 import com.javaweb.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/api/user")
@@ -53,5 +59,10 @@ public class UserAPI {
             userService.delete(idList);
         }
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/register")
+    public ApiResponse<?> registerAccount(@Valid @RequestBody RegistrationRequest request){
+        return userService.registerAccount(request);
     }
 }

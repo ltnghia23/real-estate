@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,4 +22,8 @@ public class BuildingResponse {
     private Integer rentPrice;
     private Long serviceFee;
     private Long brokerageFee;
+    private Date createdDate;
+    private String createdBy;
+    private Date modifiedDate;
+    private String modifiedBy;
 }

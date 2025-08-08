@@ -1,5 +1,7 @@
 package com.javaweb.controller.web.user;
 
+import com.javaweb.dto.user.Gender;
+import com.javaweb.dto.user.RegistrationRequest;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.utils.DistrictCode;
 import org.springframework.security.core.Authentication;
@@ -7,6 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.servlet.ModelAndView;
@@ -69,4 +72,12 @@ public class HomeController {
 		}
 		return new ModelAndView("redirect:/trang-chu");
 	}
+
+    @GetMapping("/register")
+    public ModelAndView register(){
+        ModelAndView mav = new ModelAndView("/web/register");
+        mav.addObject("registrationRequest", new RegistrationRequest());
+        mav.addObject("genderOptions", Gender.options());
+        return mav;
+    }
 }

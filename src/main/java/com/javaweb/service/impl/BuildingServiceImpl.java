@@ -4,6 +4,7 @@ package com.javaweb.service.impl;
 import com.javaweb.converter.BuildingConverter;
 import com.javaweb.dto.building.*;
 import com.javaweb.dto.common.ApiResponse;
+import com.javaweb.dto.common.PagingResponse;
 import com.javaweb.dto.response.UserResponseDTO;
 import com.javaweb.entity.*;
 import com.javaweb.repository.BuildingRepository;
@@ -12,6 +13,8 @@ import com.javaweb.repository.RentTypeRepository;
 import com.javaweb.repository.UserRepository;
 import com.javaweb.service.BuildingService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
@@ -42,14 +45,18 @@ public class BuildingServiceImpl implements BuildingService {
     }
 
     @Override
-    public ApiResponse<?> findBuildings(GetBuildingRequest request) throws IllegalAccessException {
-        List<BuildingEntity> buildingEntityResponse = buildingRepository.findBuilding(request);
+    public ApiResponse<PagingResponse<BuildingResponse>> findBuildings(GetBuildingRequest request, Pageable pageable) throws IllegalAccessException {
+        Page<BuildingEntity> buildingPage = buildingRepository.findBuilding(request, pageable);
 
-        List<BuildingResponse> response = buildingEntityResponse.stream()
-                .map(buildingConverter::toBuildingResponse)
-                .collect(Collectors.toList());
-        return new ApiResponse<>(response, "Fetched all buildings successfully!", LocalDateTime.now());
+        Page<BuildingResponse> dtoPage = buildingPage.map(buildingConverter::toBuildingResponse);
+
+        return new ApiResponse<>(
+                new PagingResponse<>(dtoPage),
+                "Fetched all buildings successfully!",
+                LocalDateTime.now()
+        );
     }
+
 
     @Transactional
     @Override
@@ -82,14 +89,15 @@ public class BuildingServiceImpl implements BuildingService {
 
     @Override
     public void deleteBuilding(List<Long> ids) {
-        List<BuildingEntity> buildings = buildingRepository.findAllById(ids);
-
-        for (BuildingEntity building : buildings) {
-            building.getRentTypes().forEach(rentType -> rentType.getBuildings().remove(building));
-            building.setRentTypes(new ArrayList<>());
-        }
-
-        buildingRepository.deleteAll(buildings);
+//        List<BuildingEntity> buildings = buildingRepository.findAllById(ids);
+//
+//        for (BuildingEntity building : buildings) {
+//            building.getRentTypes().forEach(rentType -> rentType.getBuildings().remove(building));
+//            building.setRentTypes(new ArrayList<>());
+//        }
+//
+//        buildingRepository.deleteAll(buildings);
+        buildingRepository.deleteByIdIn(ids);
     }
 
     @Override
